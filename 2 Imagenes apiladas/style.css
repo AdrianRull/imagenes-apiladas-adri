@@ -1,0 +1,88 @@
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: beige;
+}
+
+.imagenes-container{
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.imagenes-container .imagen{
+    position: relative;
+    margin-right: -20px;
+    display: inline-flex;
+    flex-direction: column;
+}
+.imagenes-container .imagen img{
+    width: 150px;
+    height: 150px;
+    transition: transform 0.32s ease-in-out;
+}
+
+.imagenes-container .imagen .nombre{
+    position: absolute;
+    background-color: rgb(243, 169, 11);
+    border-radius: 5px;
+    color: aliceblue;
+    display: none;
+    min-width: 100px;
+    width: 150px;
+    margin-top: -95px;
+    /* va a tomar de referencia a la imagen su contenedor exterior */
+    padding: 10px 15px;
+    left: calc(-6%);
+}
+
+.imagenes-container .imagen .nombre .text{
+   display: inline-block;
+   /* agrega un cuadrado extra en nuestro texto */
+    text-overflow: ellipsis;
+    /* no corta directamente un texto sino que le pone ... para mostrar que sigue, o clip para cortarlo */
+    overflow: hidden;
+    /* oculta si se sale el texto */
+    white-space: nowrap;      /* evita saltos de línea */
+    margin: 0 auto;
+    width: 150px;
+    text-align: center;
+    box-sizing: border-box;
+
+
+
+}
+
+.imagenes-container .imagen:hover .nombre{
+    display: inline-block;
+    transform: translateY(-20PX)
+
+}
+
+.imagenes-container .imagen .nombre::before{
+    /* before decorador */
+    content:"";
+   /* aqui no hay nada "" si pones "e" sale e */
+    position: absolute;
+ /* se nos agrega de acuerdo a la imagen con absolute */
+    width:  1px;   
+    height: 1px;
+    left: 40%;
+    bottom: -28px;
+    /* background-color: blue; */
+    border-top: 15px solid rgb(243, 169, 11);
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent ;
+    border-bottom: 15px solid transparent ;
+}   
+
+.imagenes-container .imagen:hover img{
+    transform: translateY(-20px);
+}
+
+@media (max-width:680px){
+    .imagenes-container{
+        flex-direction: column;
+        height: 160vh;
+    }
+}
